@@ -147,7 +147,8 @@ def _get_user_roles(payload):
 
 
 def _get_user_permissions(payload):
-    return payload.get("permissions", []) or []
+    perms = payload.get("permissions", []) or []
+    return [p.strip() for p in perms]
 
 
 def requires_role(*allowed_roles):
